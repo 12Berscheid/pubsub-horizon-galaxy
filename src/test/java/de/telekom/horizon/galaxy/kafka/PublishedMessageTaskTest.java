@@ -21,7 +21,7 @@ import de.telekom.horizon.galaxy.utils.HorizonTestHelper;
 import io.micrometer.core.instrument.Tags;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.apache.kafka.common.header.internals.RecordHeaders;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -115,6 +115,11 @@ class PublishedMessageTaskTest {
         var simpleMeterRegistry = new SimpleMeterRegistry();
         when(metricsHelper.getRegistry()).thenReturn(simpleMeterRegistry);
         when(metricsHelper.buildTagsFromSubscriptionEventMessage(any())).thenReturn(Tags.empty());
+    }
+
+    @AfterEach
+    void tearDown() {
+        subscriptionTaskExecutor.shutdown();
     }
 
     // ── helpers ──────────────────────────────────────────────────────────
